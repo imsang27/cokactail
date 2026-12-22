@@ -1,6 +1,16 @@
 # Windows host
 
-Install via the single-file `CokacRemote-windows-x64-setup.exe` installer (or extract the portable `.zip` and run `CokacRemote.exe` in the signed-in desktop session). Install Tailscale, connect it to the tailnet and enable HTTPS (or switch to LAN / VPN mode). The native Win32 panel uses the Windows system libraries. The tray menu opens the panel or quits the host. Use the HTTPS address shown in the panel on another tailnet device.
+For Windows 10 version 1903 or later and Windows 11, x64. There is no released build: build it as described below, then run the setup EXE or extract the ZIP and run `CokacRemote.exe` in the signed-in desktop session. Neither is code-signed, so Windows SmartScreen warns about them.
+
+Install Tailscale, connect it to the tailnet and enable HTTPS. Set the remote password in the footer of the panel or with `cokacremote password`; remote access is refused until one is set. The native Win32 panel uses the Windows system libraries. The tray menu opens the panel or quits the host. Use the HTTPS address shown in the panel on another tailnet device.
+
+`cokacremote log` shows recent sign-ins and remote sessions. The log is `%ProgramData%\CokacRemote\Logs\access.log`; what it holds is described in [SECURITY.md](../SECURITY.md).
+
+Remote access at the login window and Remote Unlock are macOS features and are not part of this host.
+
+## What has been tested
+
+The build, the unit tests, the TailRTC tests and the HTTP contract tests run on GitHub Actions (`.github/workflows/build-windows.yml`). Screen capture, hardware encoding, sound and input have not been tested in a remote session on a real PC over Tailscale.
 
 ## Command-line build
 
