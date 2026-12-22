@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.24)
-set(COKACREMOTE_VERSION "1.1.0" CACHE STRING "Release version (e.g. 1.0.2 or v1.0.2)")
+set(COKACREMOTE_VERSION "1.3.2" CACHE STRING "Release version (e.g. 1.0.2 or v1.0.2)")
 string(REGEX REPLACE "^[vV]" "" _tv_ver "${COKACREMOTE_VERSION}")
 if(_tv_ver MATCHES "^([0-9]+\\.[0-9]+\\.[0-9]+)")
   set(TV_NUMERIC_VERSION "${CMAKE_MATCH_1}")
 else()
-  set(TV_NUMERIC_VERSION "1.1.0")
+  set(TV_NUMERIC_VERSION "1.3.2")
 endif()
 project(CokacRemoteWindows VERSION ${TV_NUMERIC_VERSION} LANGUAGES C CXX RC)
 function(tv_add_version_rc target desc internal orig)
@@ -123,6 +123,7 @@ if(MSVC)
 endif()
 
 add_library(host STATIC
+  host/AccessLog.cpp
   host/DisplayModes.cpp
   host/transfer/DropTargetProbe.cpp
   host/Host.cpp
@@ -297,12 +298,16 @@ if(COKACREMOTE_BUILD_TESTS)
   target_link_libraries(test_transfer_download PRIVATE host)
   add_test(NAME test_transfer_download COMMAND test_transfer_download)
 
+  add_executable(test_access_log tests/test_access_log.cpp)
+  target_link_libraries(test_access_log PRIVATE host)
+  add_test(NAME test_access_log COMMAND test_access_log)
+
   add_executable(test_privileged_boundaries tests/test_privileged_boundaries.cpp)
   target_link_libraries(test_privileged_boundaries PRIVATE host)
   add_test(NAME test_privileged_boundaries COMMAND test_privileged_boundaries)
 
   if(MSVC)
-    foreach(_tv_test test_json test_i18n test_capture_fit test_software_fallback test_software_pipeline test_encoder_async test_transfer_path test_miniqr test_tailopus test_lzma_bcj test_wake_on_lan test_direct_network test_input test_virtual_display_mode test_tailnet_serve test_browser_select test_setup_error test_session_bitrate test_transfer_download test_privileged_boundaries)
+    foreach(_tv_test test_json test_i18n test_capture_fit test_software_fallback test_software_pipeline test_encoder_async test_transfer_path test_miniqr test_tailopus test_lzma_bcj test_wake_on_lan test_direct_network test_input test_virtual_display_mode test_tailnet_serve test_browser_select test_setup_error test_session_bitrate test_transfer_download test_privileged_boundaries test_access_log)
       target_compile_options(${_tv_test} PRIVATE /utf-8)
     endforeach()
   endif()

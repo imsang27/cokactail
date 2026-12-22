@@ -343,6 +343,15 @@ JsonDoc read() {
     return JsonDoc::parse("{}");
 }
 
+std::wstring directory() {
+    std::lock_guard lock(gSettingsMutex);
+    const auto path = resolveSettingsPath();
+    if (path.empty()) return {};
+    const auto parent = fs::parentPath(path);
+    if (isPathReparsePoint(parent) || !createPrivateDirectory(parent) || !ensurePrivateMachineDirAcl(parent, {})) return {};
+    return parent;
+}
+
 bool update(const std::function<void(MutJsonVal)>& mutate, std::string* err) {
     std::lock_guard lock(gSettingsMutex);
     auto path = resolveSettingsPath();
